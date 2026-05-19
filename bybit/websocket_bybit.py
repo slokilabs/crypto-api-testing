@@ -1,11 +1,10 @@
 #import all needed SDK
 import time
-import pybit.unified_trading
 from pybit.unified_trading import WebSocket
 import bybit_symbols as b
 
 # REPLACE b.xxx with what other pairs are available in the bybit_symbols file
-pair = b.btc
+pair = b.xxx
 
 # assign ws as Websocket with testnet disabled and channel type as linear futures
 ws = WebSocket(
@@ -14,8 +13,7 @@ ws = WebSocket(
 )
 
 ba_p = ba_q = bb_p = bb_q = None # declare the best ask, and best bid vars (price, quantity)
-
-# add function to use to handle once orderbook data is received
+# add function to handle orderbook data
 def receive_orderbook(message):
     # global is used to bring in those vars from earlier
     global ba_p, ba_q, bb_q, bb_p
@@ -45,7 +43,7 @@ def receive_recent_trades(message):
         # string is added to list
         trades.append(f"{side} trade on {symbol}: {size} @ {price}")
         # expected output: Buy trade on BTCUSDT: 3 @ 79000.0
-        trades = trades[-7:] # limit list to 7 trades
+        trades = trades[-20:] # limit list to 7 trades
 
 ws.trade_stream(
     symbol=pair,
@@ -74,11 +72,12 @@ while True:
         print(f"\033[K {pair}'s Last Traded Price: {l_price}")
         print(f"\033[K The best ask is {ba_p} with {ba_q} orders left")
         print(f"\033[K The best bid is {bb_p} with {bb_q} orders left")
+        print(f"\033[K Recent Trades Feed:")
         if trades is not None:
             # will loop through the last 7 trades, then reverse it so the most recent is first
             for t in reversed(trades[-7:]):
                 print(f"\033[K {t}")
-        total_lines = 3 + len(trades)
+        total_lines = 4 + len(trades)
         print(f"\033[{total_lines}A", end="")
     # keep script running
     time.sleep(0.00000000000001)
