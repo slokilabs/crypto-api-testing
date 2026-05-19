@@ -31,19 +31,26 @@ ws.orderbook_stream(
 )
 
 trades = [] # for storing trades
+big_trade = []
 timestamp = symbol = side = size = price = direction = rest = None
 def receive_recent_trades(message):
-    global timestamp, symbol, side, size, price, direction, rest, trades
+    global timestamp, symbol, side, size, price, direction, rest, trades, big_trade
     if "data" not in message:
         return
     # loop through data as keys & values are inside a dictionary inside of a list
     for trade in message["data"]:
         # unpack dict values
         timestamp, symbol, side, size, price, direction, *rest = trade.values()
+        notational = float(size) * float(price)
+        if notational > 9999.99 and pair != b.btc:
+            big_trade.append(f"{side} trade on {symbol}: {size} @ {price}")
+        elif pair == b.btc and notational > 49999:
+            big_trade.append(f"{side} trade on {symbol}: {size} @ {price}")
         # string is added to list
         trades.append(f"{side} trade on {symbol}: {size} @ {price}")
         # expected output: Buy trade on BTCUSDT: 3 @ 79000.0
-        trades = trades[-20:] # limit list to 7 trades
+        trades = trades[-20:] # limit lists
+        big_trade = big_trade[-20:]
 
 ws.trade_stream(
     symbol=pair,
@@ -72,12 +79,16 @@ while True:
         print(f"\033[K {pair}'s Last Traded Price: {l_price}")
         print(f"\033[K The best ask is {ba_p} with {ba_q} orders left")
         print(f"\033[K The best bid is {bb_p} with {bb_q} orders left")
+        print(f"\033[K Recent BIG Trades Feed:")
+        if big_trade is not None:
+            for t in reversed(big_trade[-5:]):
+                print(f"\033[K {t}")
         print(f"\033[K Recent Trades Feed:")
         if trades is not None:
             # will loop through the last 7 trades, then reverse it so the most recent is first
             for t in reversed(trades[-7:]):
                 print(f"\033[K {t}")
-        total_lines = 4 + len(trades)
+        total_lines = 5 + len(trades) + len(big_trade)
         print(f"\033[{total_lines}A", end="")
     # keep script running
     time.sleep(0.00000000000001)
