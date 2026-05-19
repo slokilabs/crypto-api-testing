@@ -30,23 +30,21 @@ This is **not** a trading bot — it’s purely for API exploration and benchmar
 
 ## 📦 Supported Exchanges
 
+### **Bybit (WebSocket 95%, REST in Progress)**
+- WebSocket:
+  - Live Prices
+  - Best Bid & Ask + Orders Resting At That Level
+  - BIG Trades Feed
+  - Recent Trades Feed
+  - Kline Data (Coming Soon)
+- Rest:
+  - Server Response Time (ik its bad)
+  - COMING SOON! 
+- Perp & Dated Futures (600+ supported)
+
 ### **Binance (SOON)**
-- REST + WebSocket  
-- Spot + Futures  
-- Fast responses, good documentation  
-- Some endpoints require API keys  
 
 ### **OKX (SOON)**
-- REST + WebSocket  
-- Spot + Futures + Options  
-- Very structured API  
-- Most endpoints require signing  
-
-### **Bybit (WEBSOCKET DONE)**
-- REST + WebSocket  
-- Spot + USDT/USDC Perps  
-- Clean endpoints  
-- Occasional rate‑limit quirks  
 
 ---
 ## 📁 Project Structure
