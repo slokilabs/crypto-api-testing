@@ -41,9 +41,13 @@ def receive_recent_trades(message):
     for trade in message["data"]:
         # unpack dict values
         timestamp, symbol, side, size, price, direction, *rest = trade.values()
+        # calculate notational value of trade
         notational = float(size) * float(price)
+        # conditions for pairs other than BTC
         if notational > 9999.99 and pair != b.btc:
+            # add to big trades list
             big_trade.append(f"{side} trade on {symbol}: {size} @ {price}")
+        # conditions for btc
         elif pair == b.btc and notational > 49999:
             big_trade.append(f"{side} trade on {symbol}: {size} @ {price}")
         # string is added to list
