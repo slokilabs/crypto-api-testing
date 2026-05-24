@@ -20,8 +20,6 @@ This repository provides a unified environment to test:
 - REST vs WebSocket latency  
 - Exchange data structure differences  
 
-This is **not** a trading bot — it’s purely for API exploration and benchmarking.
-
 ---
 
 ## 📦 Supported Exchanges
