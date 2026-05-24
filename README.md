@@ -61,12 +61,6 @@ Available Soon
 - Mark price  
 - Index price  
 
-### **Performance**
-- REST latency  
-- WebSocket stability  
-- Rate‑limit behavior  
-- Data consistency across exchanges  
-
 ---
 
 📝 Notes
