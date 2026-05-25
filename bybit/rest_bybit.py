@@ -59,3 +59,11 @@ def get_open_interest(product_type, interval):
             return oi['result']['list']
         else: 
             return
+
+# exp output: [{'openInterest': '52146.23400000', 'timestamp': '1779408000000'}, {'openInterest': '52153.34400000', 'timestamp': '1779404400000'}]
+# first output most recent time
+oi = get_open_interest("linear", "1h")
+oi_1 = float(oi[0]['openInterest'])
+oi_2 = float(oi[1]['openInterest'])
+# oi_3 = float(oi[2]['openInterest'])
+# oi_4 = float(oi[3]['openInterest'])
