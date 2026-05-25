@@ -54,11 +54,10 @@ def get_open_interest(product_type, interval):
         startTime=starttime,
         endTime=endtime,
     )
-    while True:
-        if oi != None:
-            return oi['result']['list']
-        else: 
-            return
+    if oi != None:
+        return oi['result']['list']
+    else: 
+        return
 
 # exp output: [{'openInterest': '52146.23400000', 'timestamp': '1779408000000'}, {'openInterest': '52153.34400000', 'timestamp': '1779404400000'}]
 # first output most recent time
@@ -67,3 +66,9 @@ oi_1 = float(oi[0]['openInterest'])
 oi_2 = float(oi[1]['openInterest'])
 # oi_3 = float(oi[2]['openInterest'])
 # oi_4 = float(oi[3]['openInterest'])
+
+if oi_1 != None:
+    if oi_1 < oi_2:
+        print(f"{pair}'s Open Interest has increased by {oi_2 - oi_1} a {((oi_2 / oi_1) * 100) - 100}% increase over the last from {starttime_utc} to {endtime_utc}")
+    elif oi_1 > oi_2:
+        print(f"{pair}'s Open Interest has decreased by {oi_1 - oi_2} a {((oi_1 / oi_2) * 100) - 100}% decrease from {starttime_utc} to {endtime_utc}")
