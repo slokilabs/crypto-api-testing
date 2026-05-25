@@ -40,3 +40,22 @@ starttime_utc = "2026-05-25 12:00:00"
 endtime_utc = "2026-05-25 13:00:00"
 starttime=int(utc8_to_unix(starttime_utc))
 endtime=int(utc8_to_unix(endtime_utc))
+
+def get_open_interest(product_type, interval):
+    global pair, starttime, endtime
+    oi = session.get_open_interest(
+        # Product type, expects: linear, inverse
+        category=product_type,
+        # just the pair from the start
+        symbol=pair,
+        # Interval time, expects: 5min, 15min, 30min, 1h, 4h, 1d
+        intervalTime=interval,
+        # the below two are optional, you may add a comment mark next to the lines
+        startTime=starttime,
+        endTime=endtime,
+    )
+    while True:
+        if oi != None:
+            return oi['result']['list']
+        else: 
+            return
