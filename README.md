@@ -30,10 +30,11 @@ This repository provides a unified environment to test:
   - Best Bid & Ask + Orders Resting At That Level
   - BIG Trades Feed
   - Recent Trades Feed
-  - Kline Data (Coming Soon)
+  - Kline Data (ALL TF BIAS, SOON)
 - Rest:
-  - Server Response Time (ik its bad)
-  - COMING SOON! 
+  - Converts unix to utc and vice versa
+  - Server Response Time
+  - Open Interest
 - Perp & Dated Futures (600+ supported)
 
 ### **Binance (SOON)**
@@ -66,6 +67,4 @@ Available Soon
 📝 Notes
 This repo is for learning and testing, not production trading.
 
-Follow exchange rate limits.
-
-WebSocket connections may require reconnection logic.
+Releases for each exchange will be published soon
