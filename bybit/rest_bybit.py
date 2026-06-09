@@ -14,6 +14,7 @@ utc8 = timezone(timedelta(hours=8))
 now = datetime.now(utc8)
 print(f"Request made at {now}")
 
+# only takes a float
 def unix_to_utc8(unix_n):
     # convert unix to datetime
     server_time_UTC = pd.to_datetime(unix_n, unit='ms', utc=True)
@@ -36,10 +37,8 @@ if server_time_raw["retMsg"] == "OK":
     unix_n = float(server_time_raw["result"]["timeNano"])
 
 # times are in 24 hr
-starttime_utc = "2026-05-25 12:00:00"
-endtime_utc = "2026-05-25 13:00:00"
-starttime=int(utc8_to_unix(starttime_utc))
-endtime=int(utc8_to_unix(endtime_utc))
+starttime = int(utc8_to_unix("2026-06-09 13:30:00"))
+endtime = int(utc8_to_unix("2026-06-09 14:30:00"))
 
 def get_open_interest(product_type, interval):
     global pair, starttime, endtime
@@ -61,14 +60,20 @@ def get_open_interest(product_type, interval):
 
 # exp output: [{'openInterest': '52146.23400000', 'timestamp': '1779408000000'}, {'openInterest': '52153.34400000', 'timestamp': '1779404400000'}]
 # first output most recent time
-oi = get_open_interest("linear", "1h")
-oi_1 = float(oi[0]['openInterest'])
-oi_2 = float(oi[1]['openInterest'])
-# oi_3 = float(oi[2]['openInterest'])
-# oi_4 = float(oi[3]['openInterest'])
-
-if oi_1 != None:
-    if oi_1 < oi_2:
-        print(f"{pair}'s Open Interest has increased by {oi_2 - oi_1} a {((oi_2 / oi_1) * 100) - 100}% increase over the last from {starttime_utc} to {endtime_utc}")
-    elif oi_1 > oi_2:
-        print(f"{pair}'s Open Interest has decreased by {oi_1 - oi_2} a {((oi_1 / oi_2) * 100) - 100}% decrease from {starttime_utc} to {endtime_utc}")
+oi_list = []
+# call function
+oi = get_open_interest("linear", "15min")
+for data in oi:
+    if oi != None:
+        # add the open interest value and timestamp to a list
+        oi_list.append((float(data['openInterest']), str(unix_to_utc8(int(data['timestamp'])))))
+        # output: [(53737.291, '2026-06-08 07:00:00+08:00'), (56713.108, '2026-06-08 06:00:00+08:00'), (56934.768, '2026-06-08 05:00:00+08:00')]
+oi_list.reverse() # reverse so most recent time is last
+for i in range(len(oi_list) - 1):
+    # If OI has increased/decreased from last timestamp, display percentage and contract increase/decrease
+    if oi_list[i][0] > oi_list[i+1][0]:
+        print(f"The Open Interest at {oi_list[i+1][1]} Decreased By {abs(((oi_list[i+1][0] / oi_list[i][0]) * 100) - 100)}%, and {(oi_list[i+1][0] - oi_list[i][0])} contracts")
+    if oi_list[i][0] < oi_list[i+1][0]:
+        print(f"The Open Interest at {oi_list[i+1][1]} Increased By {((oi_list[i+1][0] / oi_list[i][0]) * 100) - 100}%, and {(oi_list[i+1][0] - oi_list[i][0])} contracts")
+# show the most recent (closing) OI
+print(f"Closing OI for {pair} is now at: {oi_list[-1][0]}")
